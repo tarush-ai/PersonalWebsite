@@ -7,56 +7,60 @@
   <meta name="description" content="Talk to AureliusGPT, an 845K-parameter Stoic language model pretrained from scratch on Meditations.">
   <meta property="og:title" content="AureliusGPT">
   <meta property="og:description" content="Talk to AureliusGPT, an 845K-parameter Stoic language model pretrained from scratch on Meditations.">
-  <meta property="og:url" content="https://www.tarush.ai/aureliusgpt">
+  <meta property="og:url" content="https://www.tarush.ai/aureliusgpt.html">
   <meta property="og:type" content="article">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css">
-  <script src="/assets/site.js" defer></script>
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://www.tarush.ai/aureliusgpt.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pending');try{var d=document.documentElement,p=sessionStorage.getItem('pondState');if(p==='away'||d.getAttribute('data-pond')==='away')d.classList.add('pond-away')}catch(e){}</script>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/water.js" defer></script>
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/api/*"}}]}, "eagerness": "moderate"}]}</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js" defer></script>
-  <script src="/assets/aurelius.js" defer></script>
-<link rel="stylesheet" href="/assets/home.css">
-  <link rel="stylesheet" href="/assets/layout.css">
+  <script src="assets/aurelius.js" defer></script>
 </head>
-<body class="portfolio reading-page">
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="page">
-  <header class="site-header"><button class="theme-toggle" type="button" aria-label="Switch theme">dark</button>
-    <a class="site-name" href="/"><img class="name-mark" src="/assets/favicon.svg" width="28" height="28" alt="" aria-hidden="true">Tarush Gupta</a>
-    <nav class="site-nav" aria-label="Main navigation"><a href="/experience">Experience</a><a href="/writing">Writeups</a><a href="/projects">Projects</a><a href="/talks">Talks</a><a href="/interests">Interests</a></nav>
-  </header>
-
-  <main id="main">
-    <h1>AureliusGPT</h1>
-    <p class="muted">An 845K-parameter language model trained on <em>Meditations</em> and synthetic text. This is a small training experiment; outputs can be repetitive or incoherent. <a href="/writing/aureliusgpt">Technical writeup</a>.</p>
-
-    <div class="chat" id="chat">
-      <div class="chat-log" id="chat-log" aria-live="polite">
-        <p class="chat-empty" id="chat-empty">“The soul becomes dyed with the color of its thoughts.” Ask about virtue, death, nature, or what is in your control.</p>
-      </div>
-      <form class="chat-form" id="chat-form" autocomplete="off">
-        <label for="chat-input" class="visually-hidden">Message</label>
-        <input id="chat-input" type="text" placeholder="Try a single word, like “virtue”" maxlength="200">
-        <button id="chat-send" type="submit">send</button>
-      </form>
-    </div>
-
-    <div class="chat-controls">
-      <label><input type="checkbox" id="validator"> grade each answer with GPT-4o</label>
-      <button class="btn-quiet" type="button" id="chat-export">export conversation</button>
-    </div>
-    <div class="suggest" id="suggest">
-      <button type="button">Virtue</button>
-      <button type="button">Death</button>
-      <button type="button">Nature</button>
-      <button type="button">Accept</button>
-    </div>
-
-    <a class="back" href="/projects">← all projects</a>
-  </main>
-
-  <footer class="site-footer"><a href="mailto:tarushgs@gmail.com">tarushgs@gmail.com</a></footer>
+<div class="split">
+<aside class="art" data-art="forum" style="--tone: #7d7359" aria-label="Artwork">
+  <div class="art-stage"><img class="on" src="assets/img/forum.jpg" srcset="assets/img/forum-640.jpg 640w, assets/img/forum.jpg 815w" sizes="(min-width: 960px) 45vw, 100vw" width="815" height="575" alt="An etching of the Roman Forum: ruined arches, columns, and figures among the stones." fetchpriority="high"></div>
+  <div class="art-foot"><p class="credit" aria-live="polite">Claude Lorrain, <i>The Roman Forum</i>, 1636 · <a href="https://www.artic.edu/artworks/43079">Art Institute of Chicago</a></p></div>
+  <button class="pond-hide" type="button" aria-label="Hide the pond"><span class="tip">Hide the pond</span></button>
+</aside>
+<button class="pond-show" type="button" aria-label="Bring back the pond" title="Bring back the pond"><span class="df"><img class="w" src="assets/pond/dragonfly-wings.svg" alt=""><img src="assets/pond/dragonfly-body.svg" alt=""></span><span class="tip">The pond</span></button>
+<main class="content sub" id="main">
+<header class="topbar"><div class="masthead"><a class="home-link" href="index.html">Tarush Gupta</a><button class="theme-toggle toggle" type="button" aria-label="Switch theme"></button></div><nav aria-label="Sections"><ul class="hnav"><li><span class="stem"><a href="about.html">About</a></span></li><li><span class="stem"><a href="research/index.html">Research</a></span></li><li><span class="stem"><a href="writing.html">Writing</a></span></li><li><span class="stem"><a href="experience.html">Experience</a></span></li><li><span class="stem"><a href="projects.html" aria-current="page">Projects</a></span></li><li><span class="stem"><a href="talks.html">Talks</a></span></li></ul></nav></header>
+<header class="doc-head">
+  <p class="kind"><a href="projects.html">Projects</a><span class="sep">/</span>Demo</p>
+  <h1 class="title">AureliusGPT</h1>
+  <p class="dek">An 845K-parameter language model trained on <em>Meditations</em> and synthetic text. A small training experiment; outputs can be repetitive or incoherent.</p>
+  
+  <ul class="links"><li><a href="writing/aureliusgpt.html">Read the writeup</a></li><li><a href="https://github.com/tarush-ai/AureliusGPT-Torch">GitHub</a></li><li><a href="https://huggingface.co/Tarush-AI/AureliusGPT">Hugging Face</a></li></ul>
+</header>
+<div class="doc-body"><div class="chat" id="chat">
+  <div class="chat-log" id="chat-log" aria-live="polite">
+    <p class="chat-empty" id="chat-empty">“The soul becomes dyed with the color of its thoughts.” Ask about virtue, death, nature, or what is in your control.</p>
+  </div>
+  <form class="chat-form" id="chat-form" autocomplete="off">
+    <label for="chat-input" class="visually-hidden">Message</label>
+    <input id="chat-input" type="text" placeholder="Try a single word, like “virtue”" maxlength="200">
+    <button id="chat-send" type="submit">Send</button>
+  </form>
+</div>
+<div class="chat-controls">
+  <label><input type="checkbox" id="validator"> Grade each answer with GPT-4o</label>
+  <button class="btn-quiet" type="button" id="chat-export">Export conversation</button>
+</div>
+<div class="suggest" id="suggest">
+  <button type="button">Virtue</button>
+  <button type="button">Death</button>
+  <button type="button">Nature</button>
+  <button type="button">Accept</button>
+</div></div>
+</main>
 </div>
 </body>
 </html>

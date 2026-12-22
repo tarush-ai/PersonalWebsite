@@ -192,8 +192,8 @@ def visitor_counter():
 
 
 # ---------------------------------------------------------------------------
-# Static site. Pages are plain HTML files served at clean URLs (/research ->
-# research.html). Only public files are served: pages, assets/ and papers/,
+# Static site. Pages are plain HTML files served at clean URLs (/about ->
+# about.html, /research -> research/index.html). Only public files are served: pages, assets/ and papers/,
 # never server code, .env or local data.
 # ---------------------------------------------------------------------------
 ROOT = Path(__file__).resolve().parent / 'site'
@@ -205,16 +205,18 @@ PROJECT_EXTENSIONS = {'.html', '.css', '.js', '.json', '.png', '.jpg', '.jpeg',
 
 # Old single-page-app routes, kept so existing links still land somewhere.
 LEGACY_REDIRECTS = {
-    'research': '/interests#research-interests',
-    'research.html': '/interests#research-interests',
-    'blog': '/writing',
-    'blog/aureliusgpt': '/writing/aureliusgpt',
-    'vericare': '/experience#vericare',
-    'podcast': '/talks#neural-bridge',
-    'internships': '/experience#internships',
+    # Research moved into its own folder: an earlier deploy sent research.html
+    # elsewhere with a permanent redirect, and browsers keep those.
+    'research.html': '/research/index.html',
+    'blog': '/writing.html',
+    'blog/aureliusgpt': '/writing/aureliusgpt.html',
+    'vericare': '/experience.html#vericare',
+    'podcast': '/talks.html#neural-bridge',
+    'internships': '/experience.html#roles',
+    'interests': '/about.html',
     'github': 'https://github.com/tarush-ai',
     'ideas': '/',
-    'aurelius': '/aureliusgpt',
+    'aurelius': '/aureliusgpt.html',
 }
 
 
@@ -225,9 +227,9 @@ def _page_for(path):
         return 'index.html'
     if path.endswith('.html'):
         path = path[:-5]
-    candidate = (ROOT / f'{path}.html').resolve()
-    if candidate.is_relative_to(ROOT) and candidate.is_file():
-        return str(candidate.relative_to(ROOT))
+    for candidate in ((ROOT / f'{path}.html').resolve(), (ROOT / path / 'index.html').resolve()):
+        if candidate.is_relative_to(ROOT) and candidate.is_file():
+            return str(candidate.relative_to(ROOT))
     return None
 
 
@@ -259,15 +261,31 @@ def serve_static(path):
             return send_from_directory(ROOT, '404.html'), 404
         return send_from_directory(project_root, rest)
 
+    # The paper's /research/ alias reaches the shared assets with relative ../ paths.
+    if folder == 'research' and rest.split('/', 1)[0] + '/' in PUBLIC_DIRS:
+        folder, _, rest = rest.partition('/')
+
     if f'{folder}/' in PUBLIC_DIRS:
         # Serve relative to the public folder itself so '..' can't climb out of it.
         return send_from_directory(ROOT / folder, rest)
 
     target = LEGACY_REDIRECTS.get(path.strip('/'))
     if target:
-        return redirect(target, code=301)
+        response = redirect(target, code=301)
+        # Never let browsers cache these: the site's pages have moved before.
+        response.headers['Cache-Control'] = 'no-store'
+        return response
 
     page = _page_for(path)
+    if page and not path.endswith('.html'):
+        # Pages live at /name.html so their relative links work everywhere,
+        # including straight from the file system. Clean URLs point there.
+        destination = '/' + page
+        if request.query_string:
+            destination += '?' + request.query_string.decode('latin-1')
+        response = redirect(destination, code=302)
+        response.headers['Cache-Control'] = 'no-store'
+        return response
     if page:
         return send_from_directory(ROOT, page)
 

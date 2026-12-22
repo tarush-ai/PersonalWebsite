@@ -28,9 +28,17 @@ provides persistent visitor counts; without it counts use an ephemeral local JSO
 Keep one worker for the local JSON counter. No platform-specific account setup or
 production deployment has been performed by these files.
 
+## Static hosting
+
+`site/` is a plain static site: every page is an `.html` file and every link is relative,
+so it also works opened straight from disk (`site/index.html`), from `python3 -m http.server`
+run inside `site/`, or from any static host. Only the AureliusGPT demo and the visitor
+counter need the Flask server (`/api/...`). The Flask server redirects clean URLs such
+as `/projects` to `/projects.html`.
+
 ## Release checks
 
-Run both checks in README. Verify `/`, `/experience`, `/research`, `/aureliusgpt`,
+Run both checks in README. Verify `/`, `/about.html`, `/research/index.html`, `/writing.html`, `/experience.html`, `/projects.html`, `/talks.html`, `/aureliusgpt.html`,
 `/fittingcorpus/`, and `/research/fittingcorpus/`. Both paper paths must load relative
 CSS, JavaScript, figures and PDFs. Private paths such as `/context/`, `/.env`, and
 `/scripts/check_site.py` must return 404.

@@ -3,41 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AureliusGPT: building a Stoic language model from scratch · Tarush Gupta</title>
-  <meta name="description" content="An 845K-parameter transformer pretrained on Marcus Aurelius’s Meditations, built from scratch.">
-  <meta property="og:title" content="AureliusGPT: building a Stoic language model from scratch">
-  <meta property="og:description" content="An 845K-parameter transformer pretrained on Marcus Aurelius’s Meditations, built from scratch.">
-  <meta property="og:url" content="https://www.tarush.ai/writing/aureliusgpt">
+  <title>AureliusGPT · Tarush Gupta</title>
+  <meta name="description" content="An 845K-parameter Stoic language model pretrained from scratch on Meditations: data, distillation, architecture and training.">
+  <meta property="og:title" content="AureliusGPT">
+  <meta property="og:description" content="An 845K-parameter Stoic language model pretrained from scratch on Meditations: data, distillation, architecture and training.">
+  <meta property="og:url" content="https://www.tarush.ai/writing/aureliusgpt.html">
   <meta property="og:type" content="article">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css">
-  <script src="/assets/site.js" defer></script>
-<link rel="stylesheet" href="/assets/home.css">
-  <link rel="stylesheet" href="/assets/layout.css">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://www.tarush.ai/writing/aureliusgpt.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pending');try{var d=document.documentElement,p=sessionStorage.getItem('pondState');if(p==='away'||d.getAttribute('data-pond')==='away')d.classList.add('pond-away')}catch(e){}</script>
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/water.js" defer></script>
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/api/*"}}]}, "eagerness": "moderate"}]}</script>
 </head>
-<body class="portfolio reading-page writeup-page">
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="page">
-  <header class="site-header"><button class="theme-toggle" type="button" aria-label="Switch theme">dark</button>
-    <a class="site-name" href="/"><img class="name-mark" src="/assets/favicon.svg" width="28" height="28" alt="" aria-hidden="true">Tarush Gupta</a>
-    <nav class="site-nav" aria-label="Main navigation"><a href="/experience">Experience</a><a href="/writing" aria-current="page">Writeups</a><a href="/projects">Projects</a><a href="/talks">Talks</a><a href="/interests">Interests</a></nav>
-  </header>
-
-  <main id="main">
-    <article>
-      <header class="article-head">
-        <span class="meta">Technical writeup · 2026</span>
-        <h1>AureliusGPT: building a Stoic language model from scratch</h1>
-        <p class="dek">An 845K-parameter transformer pretrained on <em>Meditations</em>: data, distillation, architecture and training.</p>
-      </header>
-      <ul class="resource-links article-resources" aria-label="Project resources">
-        <li><a href="https://github.com/tarush-ai/AureliusGPT-Torch">GitHub</a></li>
-        <li><a href="https://huggingface.co/Tarush-AI/AureliusGPT">Hugging Face</a></li>
-        <li><a href="/aureliusgpt#chat">Chat with AureliusGPT</a></li>
-      </ul>
-
-      <dl class="specs">
+<main class="content sub solo" id="main">
+<header class="topbar"><div class="masthead"><a class="home-link" href="../index.html">Tarush Gupta</a><button class="theme-toggle toggle" type="button" aria-label="Switch theme"></button></div><nav aria-label="Sections"><ul class="hnav"><li><span class="stem"><a href="../about.html">About</a></span></li><li><span class="stem"><a href="../research/index.html" aria-current="page">Research</a></span></li><li><span class="stem"><a href="../writing.html">Writing</a></span></li><li><span class="stem"><a href="../experience.html">Experience</a></span></li><li><span class="stem"><a href="../projects.html">Projects</a></span></li><li><span class="stem"><a href="../talks.html">Talks</a></span></li></ul></nav></header>
+<header class="doc-head">
+  <p class="kind"><a href="../research/index.html">Research</a><span class="sep">/</span>Technical writeup</p>
+  <h1 class="title">AureliusGPT: building a Stoic language model from scratch</h1>
+  <p class="dek">An 845K-parameter transformer pretrained on <em>Meditations</em>: data, distillation, architecture and training.</p>
+  <p class="meta-line">2026 · 2 min read</p>
+  <ul class="links"><li><a href="https://github.com/tarush-ai/AureliusGPT-Torch">GitHub</a></li><li><a href="https://huggingface.co/Tarush-AI/AureliusGPT">Hugging Face</a></li><li><a href="../aureliusgpt.html">Try the demo</a></li></ul><figure class="hero-fig"><img src="../assets/img/coin.jpg" srcset="../assets/img/coin-640.jpg 640w, ../assets/img/coin.jpg 843w" sizes="(min-width: 900px) 760px, 100vw" width="843" height="456" alt="A gold Roman coin with the laureate profile of Marcus Aurelius, beside its reverse showing Victory."><figcaption class="credit">Roman, <i>Aureus portraying Marcus Aurelius</i>, 167–168 · <a href="https://www.artic.edu/artworks/4528">Art Institute of Chicago</a></figcaption></figure>
+</header>
+<details class="toc"><summary>Contents</summary><ol><li><a href="#specs">Specifications</a></li><li><a href="#overview">Overview</a></li><li><a href="#data">Data</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#training">Training &amp; inference</a></li><li><a href="#limitations">Limitations</a></li></ol></details><article class="doc-body"><dl class="specs" id="specs">
         <div><dt>params</dt><dd>845K</dd></div>
         <div><dt>corpus</dt><dd>~89K tokens (<em>Meditations</em>) + ~122K synthetic</dd></div>
         <div><dt>arch</dt><dd>PostNorm · 6 Transformer blocks · multihead attention</dd></div>
@@ -45,10 +38,7 @@
         <div><dt>embeddings</dt><dd>sinusoidal positional · learned token matrix</dd></div>
         <div><dt>training</dt><dd>PyTorch · local CPU · 80/20 split</dd></div>
         <div><dt>distill</dt><dd>off-policy, sequence-level (Llama 3.2 1B)</dd></div>
-      </dl>
-
-      <nav class="article-toc" aria-label="On this page"><a href="#overview">Overview</a><a href="#data">Data</a><a href="#architecture">Architecture</a><a href="#training">Training</a><a href="#limitations">Limitations</a></nav>
-      <div class="prose">
+      </dl><div class="prose">
         <h2 id="overview">Overview</h2>
         <p>I built AureliusGPT to work through language-model training using a text I enjoy: Marcus Aurelius’s <em>Meditations</em>. There are two implementations. The <a href="https://github.com/tarush-ai/AureliusGPT">NumPy version</a> has a handwritten BPE tokenizer and manual backpropagation. <a href="https://github.com/tarush-ai/AureliusGPT-Torch">AureliusGPT-Torch</a> uses PyTorch autograd and SentencePiece. The specifications above describe the PyTorch version.</p>
         <h2 id="data">Data</h2>
@@ -62,7 +52,7 @@
   → vocabulary logits</pre>
         <h2 id="training">Training &amp; inference</h2>
         <p>I tracked training and validation loss to examine overfitting. Repeated passes over this small corpus can lower training loss without improving generation. The <a href="https://huggingface.co/Tarush-AI/AureliusGPT">published model</a> includes an epoch-10 checkpoint and tokenizer.</p>
-        <p>The <a href="/aureliusgpt">demo</a> accepts a short prompt and samples a continuation. Its optional GPT-4o commentary is separate from the model and is not a validated evaluation of generation quality.</p>
+        <p>The <a href="../aureliusgpt.html">demo</a> accepts a short prompt and samples a continuation. Its optional GPT-4o commentary is separate from the model and is not a validated evaluation of generation quality.</p>
         <h2 id="limitations">Limitations</h2>
         <ul>
           <li>The corpus is small and heavily reused. Generated text can be repetitive, incoherent, or overly close to the training material.</li>
@@ -70,13 +60,7 @@
           <li>The teacher was fine-tuned on the source book. Holding out part of that book from the student’s direct training data alone does not establish an independent evaluation.</li>
         </ul>
         <p>Possible follow-up work includes revising the synthetic-data prompts and evaluating checkpoints with a more carefully separated test set.</p>
-      </div>
-    </article>
-
-    <a class="back" href="/writing">All writeups</a>
-  </main>
-
-  <footer class="site-footer"><a href="mailto:tarushgs@gmail.com">tarushgs@gmail.com</a></footer>
-</div>
+      </div></article>
+</main>
 </body>
 </html>
