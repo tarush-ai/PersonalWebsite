@@ -1,28 +1,43 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-pond="away">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mechinterp Can Push the Pareto Frontier · Tarush Gupta</title>
-
-  <meta property="og:type" content="article">
+  <meta name="description" content="A research direction on computationally efficient interpretability and the capability-compute Pareto frontier.">
   <meta property="og:title" content="Mechinterp Can Push the Pareto Frontier">
   <meta property="og:description" content="A research direction on computationally efficient interpretability and the capability-compute Pareto frontier.">
-  <meta property="og:url" content="https://www.tarush.ai/writing/mechinterp-can-push-the-pareto-frontier">
+  <meta property="og:url" content="https://www.tarush.ai/writing/mechinterp-can-push-the-pareto-frontier.html">
+  <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/site.css">
-  <script src="/assets/site.js" defer></script>
-<link rel="stylesheet" href="/assets/home.css">
-<meta name="description" content="Mechinterp Can Push the Pareto Frontier — a research direction by Tarush Gupta.">
-<link rel="canonical" href="https://www.tarush.ai/writing/mechinterp-can-push-the-pareto-frontier">
-  <link rel="stylesheet" href="/assets/layout.css">
+  <link rel="canonical" href="https://www.tarush.ai/writing/mechinterp-can-push-the-pareto-frontier.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pending');try{var d=document.documentElement,p=sessionStorage.getItem('pondState');if(p==='away'||d.getAttribute('data-pond')==='away')d.classList.add('pond-away')}catch(e){}</script>
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/water.js" defer></script>
+  <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/api/*"}}]}, "eagerness": "moderate"}]}</script>
 </head>
-<body class="portfolio reading-page writeup-page pareto-page"><a class="skip-link" href="#main">Skip to content</a><div class="page"><header class="site-header"><button class="theme-toggle" type="button" aria-label="Switch theme">dark</button>
-    <a class="site-name" href="/"><img class="name-mark" src="/assets/favicon.svg" width="28" height="28" alt="" aria-hidden="true">Tarush Gupta</a>
-    <nav class="site-nav" aria-label="Main navigation"><a href="/experience">Experience</a><a href="/writing" aria-current="page">Writeups</a><a href="/projects">Projects</a><a href="/talks">Talks</a><a href="/interests">Interests</a></nav>
-  </header><main id="main"><header class="article-head"><p class="meta">Essay · <time datetime="2026-11-24">November 24, 2026</time></p><h1 id="essay-title">Mechinterp Can Push the Pareto Frontier</h1></header><nav class="article-toc full-toc" aria-label="On this page"><details open><summary>On this page</summary><ul><li><a href="#essay-title">Mechinterp Can Push the Pareto Frontier</a></li><li><a href="#definitions">Definitions:</a></li><li><a href="#tldr">TLDR</a></li><li><a href="#rsi-and-my-understanding-of-our-current-timeline">RSI and my understanding of our current timeline.</a></li><li><a href="#what-happens-post-sasi">What happens post-SASI?</a></li><li><a href="#enter-mechinterp">Enter mechinterp.</a></li><li><a href="#beyond-epistemic-uncertainty">Beyond epistemic uncertainty.</a></li><li><a href="#my-research-work-wrt-this">My research/work wrt this</a></li><li><a href="#timestamp">Source &amp; timestamp</a></li></ul></details></nav><article id="essay"><div class="prose">
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="split">
+<aside class="art" data-art="summit" style="--tone: #6b6762" aria-label="Artwork">
+  <div class="art-stage"><img class="on" src="../assets/img/summit.jpg" srcset="../assets/img/summit-640.jpg 640w, ../assets/img/summit.jpg 1200w" sizes="(min-width: 960px) 45vw, 100vw" width="1200" height="829" alt="Mount Fuji, its red slopes above a dark base struck by lightning, clouds below the peak." fetchpriority="high"></div>
+  <div class="art-foot"><p class="credit" aria-live="polite">Katsushika Hokusai, <i>Shower Below the Summit</i>, c. 1830–33 · <a href="https://www.artic.edu/artworks/87008">Art Institute of Chicago</a></p></div>
+  <button class="pond-hide" type="button" aria-label="Hide the pond"><span class="tip">Hide the pond</span></button>
+</aside>
+<button class="pond-show" type="button" aria-label="Bring back the pond" title="Bring back the pond"><span class="df"><img class="w" src="../assets/pond/dragonfly-wings.svg" alt=""><img src="../assets/pond/dragonfly-body.svg" alt=""></span><span class="tip">The pond</span></button>
+<main class="content sub" id="main">
+<header class="topbar"><div class="masthead"><a class="home-link" href="../index.html">Tarush Gupta</a><button class="theme-toggle toggle" type="button" aria-label="Switch theme"></button></div><nav aria-label="Sections"><ul class="hnav"><li><span class="stem"><a href="../about.html">About</a></span></li><li><span class="stem"><a href="../research/index.html">Research</a></span></li><li><span class="stem"><a href="../writing.html" aria-current="page">Writing</a></span></li><li><span class="stem"><a href="../experience.html">Experience</a></span></li><li><span class="stem"><a href="../projects.html">Projects</a></span></li><li><span class="stem"><a href="../talks.html">Talks</a></span></li></ul></nav></header>
+<header class="doc-head">
+  <p class="kind"><a href="../writing.html">Writing</a><span class="sep">/</span>Essay</p>
+  <h1 class="title">Mechinterp Can Push the Pareto Frontier</h1>
+  
+  <p class="meta-line"><time datetime="2026-11-24">November 24, 2026</time> · 11 min read</p>
+  
+</header>
+<details class="toc"><summary>Contents</summary><ol><li><a href="#definitions">Definitions:</a></li><li><a href="#tldr">TLDR</a></li><li><a href="#rsi-and-my-understanding-of-our-current-timeline">RSI and my understanding of our current timeline.</a></li><li><a href="#what-happens-post-sasi">What happens post-SASI?</a></li><li><a href="#enter-mechinterp">Enter mechinterp.</a></li><li><a href="#beyond-epistemic-uncertainty">Beyond epistemic uncertainty.</a></li><li><a href="#my-research-work-wrt-this">My research/work wrt this</a></li><li><a href="#timestamp">Source &amp; timestamp</a></li></ol></details><article class="doc-body"><div class="prose">
 <p class="essay-preface">Take everything I write here with a pound of salt. I’m just exploring and I’m not entirely sure if the definitions, assumptions, and suggestions I make in this article are accurate. It also doubles as a reflection of my current understanding as I finish my final semester of high school and prepare for a variable-length career in AI. I’ve used ChatGPT and Claude to review what I’ve written and give suggestions, and Codex to confirm citations, but this is an important message and these words are ultimately my own.</p>
 <p>Happy to update my priors.</p>
 <h2 id="definitions">Definitions:</h2>
@@ -61,13 +76,17 @@
 <h2 id="my-research-work-wrt-this">My research/work wrt this</h2>
 <p>My existing research connects to many of the results I’ve discussed above. The Anthropic neuron-basis work reads each neuron’s output through the Jacobian lens (or J lens for short), and the authors point out that interpretation depends on the readout. In <a href="https://www.tarush.ai/research/fittingcorpus/">The Fitting Corpus Is Part of the Measurement</a> (NeurIPS ‘26 InterpScience workshop), I audit a J lens on Pythia 410M, 1B, and 2.8B. I find that the fitting corpus can change reconstruction performance with model and evaluation held consistent (See <a href="https://www.tarush.ai/research/fittingcorpus/">tarush.ai/research/fitting-corpus</a> for more information). Model scale and use of the lens between these two scenarios differ and my findings may not be generalizable, but regardless, auditing the sensitivity of interpretability tools is an important step towards eventually using interpretability beyond AI safety applications.</p>
 <p>Going forward, I’m particularly interested in computationally efficient interpretability, the evolution of model representations in training, and the possibility of more invariant, robust, compute-inexpensive interpretability tools or methods. Ultimately, I don’t just want to conduct frontier research on this. I also want to explore whether these methods can become useful primitives in training, inference, eventually continually learning, posthuman single and multi-agent systems; I also want to find concrete ways to apply this correctly in real environments and applications. I’m excited to explore whether my theses about the Pareto frontier are right, and update my beliefs about what I find.</p>
-<p>If you’re interested in learning more or want to critique what I’ve written here, I welcome outreach at <a href="mailto:tarushgs@gmail.com">tarushgs@gmail.com</a>.</p></div></article><aside id="timestamp" class="timestamp-note" aria-label="Timestamp verification">
+<p>If you’re interested in learning more or want to critique what I’ve written here, I welcome outreach at <a href="mailto:tarushgs@gmail.com">tarushgs@gmail.com</a>.</p></div><aside id="timestamp" class="timestamp-note" aria-label="Timestamp verification">
 <h2 id="source-amp-timestamp">Source &amp; timestamp</h2>
 <p>The downloadable receipt includes a Bitcoin proof. Use the instructions below to verify it against the Markdown.</p>
-<p><a href="/assets/writing/mechinterp-can-push-the-pareto-frontier.md" download>Download Markdown (.md)</a> · <a href="/assets/writing/mechinterp-can-push-the-pareto-frontier.md.ots" download>Download timestamp (.md.ots)</a></p>
+<p><a href="../assets/writing/mechinterp-can-push-the-pareto-frontier.md" download>Download Markdown (.md)</a> · <a href="../assets/writing/mechinterp-can-push-the-pareto-frontier.md.ots" download>Download timestamp (.md.ots)</a></p>
 <details><summary>Verify this version</summary>
 <p>Save both files in the same folder, keeping their filenames. With <a href="https://github.com/opentimestamps/opentimestamps-client">OpenTimestamps</a> installed, run:</p>
 <pre><code>ots upgrade mechinterp-can-push-the-pareto-frontier.md.ots
 ots verify mechinterp-can-push-the-pareto-frontier.md.ots</code></pre>
 <p>Verify online at <a href="https://opentimestamps.org/">opentimestamps.org</a>.</p>
-</details></aside></main><footer class="site-footer"><a href="mailto:tarushgs@gmail.com">tarushgs@gmail.com</a></footer></div></body></html>
+</details></aside></article>
+</main>
+</div>
+</body>
+</html>

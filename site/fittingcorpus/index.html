@@ -11,20 +11,18 @@
 <meta property="og:type" content="article">
 <link rel="icon" type="image/svg+xml" href="static/img/tg.svg">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="static/css/site.css">
-  <link rel="stylesheet" href="/assets/layout.css">
+  <link rel="stylesheet" href="../assets/layout.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header paper-shell"><button class="theme-toggle" type="button" aria-label="Switch theme">dark</button>
-    <a class="site-name" href="/"><img class="name-mark" src="static/img/tg.svg" width="28" height="28" alt="" aria-hidden="true">Tarush Gupta</a>
-    <nav class="site-nav" aria-label="Main navigation"><a href="/experience">Experience</a><a href="/writing" aria-current="page">Writeups</a><a href="/projects">Projects</a><a href="/talks">Talks</a><a href="/interests">Interests</a></nav>
-  </header>
+<header class="site-header paper-shell"><div class="masthead"><a class="home-link" href="../index.html">Tarush Gupta</a><button class="theme-toggle toggle" type="button" aria-label="Switch theme"></button></div><ul class="nav" aria-label="Sections"><li><a href="../about.html">About</a></li><li><a href="../research/index.html" aria-current="page">Research</a></li><li><a href="../writing.html">Writing</a></li><li><a href="../experience.html">Experience</a></li><li><a href="../projects.html">Projects</a></li><li><a href="../talks.html">Talks</a></li></ul></header>
 <header class="hero">
   <div class="wrap">
     <p class="meta">Research paper · 2026</p>
-    <h1>The Fitting Corpus Is Part of the Measurement: Auditing a Jacobian Lens on Pythia</h1>
+    <h1 style="view-transition-name: t-fittingcorpus">The Fitting Corpus Is Part of the Measurement: Auditing a Jacobian Lens on Pythia</h1>
     <p class="entry-context"><a href="https://interpscience.github.io/papers">Interpretability as a Science Workshop</a> · NeurIPS 2026 · Sydney</p>
     <p class="entry-context"><a href="https://tarush.ai/">Tarush Gupta</a> · Independent Researcher</p>
     <nav class="links" aria-label="Paper links">
@@ -374,9 +372,8 @@ bash repro/RUN_ALL.sh --tier T0   # recomputes every statistic in the paper</cod
   </div>
 </section>
 
-<div class="paper-shell"><a class="back" href="/writing">All writeups</a></div>
+<div class="paper-shell"><a class="back" href="../writing.html">← All writing</a></div>
 </main>
-<footer class="site-footer paper-shell"><a href="mailto:tarushgs@gmail.com">tarushgs@gmail.com</a></footer>
 
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 <noscript><p style="text-align:center">The charts need JavaScript; the paper has every number.</p></noscript>
