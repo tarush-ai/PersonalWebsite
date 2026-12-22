@@ -17,7 +17,8 @@
   const here = (document.currentScript && document.currentScript.src) || location.href;
   const asset = (name) => new URL(`pond/${name}`, here).href;
   const art = document.querySelector('.art');
-  if (!art) return;
+  // phones get the pages alone: no pond
+  if (!art || matchMedia('(max-width: 959px)').matches) return;
   const stage = art.querySelector('.art-stage');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;

@@ -797,3 +797,15 @@ a.xp-link:hover .go .arrow { transform: translateX(4px); }
 .hero-fig { margin: 32px 0 0; }
 .hero-fig img { display: block; width: auto; max-width: 100%; height: auto; max-height: 280px; border-radius: 4px; filter: var(--img-filter); }
 .hero-fig .credit { margin-top: 10px; }
+
+/* ---------- phones: the pages alone, without the pond ---------- */
+@media (max-width: 959px) {
+  .art, .pond-show, .pond-hide, .sky, .tree-wrap { display: none !important; }
+  .split { display: block; }
+  .content { max-width: 680px; margin: 0 auto; }
+  .content.sub { padding-top: 12px; }
+  .content.home { padding-top: 56px; }
+  .xp-menu .sitenav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .xp-menu .stem > a { font-size: 16px; line-height: 28px; color: var(--gray); }
+  .content > .xp-menu { margin-top: 28px; }
+}
