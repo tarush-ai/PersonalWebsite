@@ -140,7 +140,7 @@
       active = null;
       setTimeout(() => { if (s !== active) s.classList.remove('open', 'vanish'); }, 2600);
     };
-    stems.forEach((s) => {
+    stems.filter((s) => s.querySelector('.tree-wrap')).forEach((s) => {
       s.addEventListener('mouseenter', () => { under = s; open(s); });
       s.addEventListener('mouseleave', () => {
         if (under === s) under = null;
