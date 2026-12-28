@@ -1,0 +1,223 @@
+/* tarush.ai, v2: "the pond and the page"
+   Loaded after site.css. One typeface (Inter), as before. Ideas:
+   1. The painting sets the page. Each page's accent is mixed from its
+      artwork's own colour (--tone), so every room is a little different.
+   2. The page knows its sky. The pond keeps the season and the hour, and at
+      night visitors can set paper lanterns afloat.
+   3. Articles open on their painting, one pond across the header, and settle
+      into a long, quiet reading column with the contents far to the left. */
+
+:root {
+  --serif: var(--font);
+  --tone: #8f8a80;
+  --accent: color-mix(in oklab, var(--tone) 62%, var(--fg));
+  --accent-soft: color-mix(in oklab, var(--tone) 38%, var(--bg));
+}
+:root[data-theme="dark"] { --accent: color-mix(in oklab, var(--tone) 55%, var(--fg)); --accent-soft: color-mix(in oklab, var(--tone) 30%, var(--bg)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: color-mix(in oklab, var(--tone) 55%, var(--fg)); --accent-soft: color-mix(in oklab, var(--tone) 30%, var(--bg)); } }
+
+::selection { background: var(--accent-soft); }
+a { text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent); }
+a:hover { text-decoration-color: var(--accent); }
+.home .intro .bio { margin-top: 28px; }
+.badge { background: var(--accent-soft) !important; color: var(--fg) !important; border-color: transparent !important; }
+
+/* Experience: the category menu was as loud as the page; now it is a quiet index */
+.xp-nav { display: flex !important; flex-wrap: wrap; gap: 0 22px; }
+.xp-nav .stem > a { font-size: 14px !important; line-height: 28px !important; color: var(--gray) !important; }
+.xp-nav .stem > a:hover { color: var(--faint) !important; }
+.content > .xp-menu { margin-top: 20px !important; }
+
+/* ---------- 2. Lately (home) ---------- */
+.content .lately { margin-top: 40px; max-width: 520px; }
+.lately h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); font-weight: 500; margin: 0 0 10px; }
+.lately ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.lately li { border-bottom: 1px solid var(--rule); }
+.lately a { display: grid; grid-template-columns: 68px minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 7px 0; text-decoration: none; color: var(--gray); font-size: 13.5px; line-height: 1.5; white-space: nowrap; transition: color .3s; }
+.lately .n-t { overflow: hidden; text-overflow: ellipsis; }
+.lately time { color: var(--faint); font-variant-numeric: tabular-nums; font-size: 12px; padding-top: 1px; transition: color .3s; }
+.lately i { color: var(--fg); transition: color .3s; }
+.lately a:hover, .lately li.lit a { color: var(--faint); }
+.lately a:hover i, .lately li.lit a i { color: var(--gray); }
+.lately li.lit time { color: var(--accent); }
+
+
+/* ---------- the hour, on the water ---------- */
+.art::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; transition: opacity 2s ease; mix-blend-mode: soft-light; }
+[data-daypart="dawn"] .art::before { opacity: .55; background: radial-gradient(90% 70% at 15% 0%, #ffc9a8, transparent 70%); }
+[data-daypart="dusk"] .art::before { opacity: .6; background: radial-gradient(100% 80% at 90% 100%, #ff9a52, transparent 70%); }
+[data-daypart="night"] .art::before { opacity: .35; background: linear-gradient(180deg, #2b3d6b, transparent 80%); }
+
+/* ---------- Experience: with the pond put away, each kind of work is one band ---------- */
+@media (min-width: 960px) {
+  .pond-away .xp-cats { display: block !important; }
+  .pond-away .content > .xp-cats .xp-cat, .pond-away .xp-cats .xp-cat { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 56px; margin-top: 0; padding: 48px 0; border-top: 1px solid var(--rule); }
+  .pond-away .xp-cat .block-h { position: sticky; top: 96px; align-self: start; }
+  .pond-away .xp-cat .xp-list { max-width: 680px; }
+}
+
+/* ---------- 3. articles: one pond across the header, then the reading ---------- */
+.v2-essay { background: var(--bg); }
+.essay-top { position: absolute; top: 0; left: 0; right: 0; z-index: 40; pointer-events: none; }
+.essay-top .topbar { pointer-events: auto; max-width: 1440px; margin: 0 auto; padding: 18px var(--pad) 14px; border-bottom: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; position: relative; }
+
+/* the header is the pond: text floats on it, the painting lies beneath it */
+.folio.art {
+  position: relative; top: auto; transform: none; display: grid !important;
+  grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; padding: 0;
+  background: color-mix(in srgb, var(--tone) var(--tint), var(--wall));
+  overflow: hidden; cursor: default; width: auto !important;
+}
+.folio-text { -webkit-user-select: text; user-select: text; }
+.folio-text { position: relative; z-index: 4; padding: 112px var(--pad) 40px; max-width: 760px; }
+.folio-art { display: flex; flex-direction: column; height: 56svh; min-height: 320px; padding: 0 var(--pad) 18px; }
+.folio-art .art-stage { flex: 1 1 auto; }
+.folio .kind { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--fg) 50%, transparent); }
+.folio .kind a { text-decoration: none; }
+.folio .kind .sep { margin: 0 8px; opacity: .6; }
+.folio-title { font-size: clamp(40px, 4.6vw, 72px); line-height: 1.03; letter-spacing: -.04em; font-weight: 500; margin: 18px 0 0; text-wrap: balance; }
+.folio-dek { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; color: color-mix(in srgb, var(--fg) 72%, transparent); margin: 26px 0 0; max-width: 34ch; text-wrap: pretty; }
+.folio .meta-line { font-size: 13px; color: color-mix(in srgb, var(--fg) 55%, transparent); margin-top: 26px; line-height: 1.7; }
+.folio-down { display: inline-flex; gap: 8px; margin-top: 40px; font-size: 13px; text-decoration: none; color: var(--fg); padding: 7px 14px; border: 1px solid color-mix(in srgb, var(--fg) 22%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--bg) 35%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: border-color .3s, color .3s; }
+.folio-down span { transition: transform .4s var(--ease); }
+.folio-down:hover { color: var(--gray); border-color: color-mix(in srgb, var(--fg) 40%, transparent); }
+.folio-down:hover span { transform: translateY(3px); }
+.folio .pond-hint { left: auto; right: 25%; transform: translateX(50%); }
+@media (min-width: 960px) {
+  .folio.art { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(100svh, 960px); }
+  .folio-text { align-self: end; padding: 140px clamp(32px, 4vw, 72px) clamp(56px, 10vh, 112px) max(var(--pad), calc((100vw - 1440px) / 2 + var(--pad))); max-width: none; }
+  .folio-art { height: auto; padding: 112px clamp(32px, 5vw, 88px) 28px clamp(16px, 2vw, 40px); }
+}
+
+/* the reading column: wide enough to breathe, centred on the page */
+.reader { padding: 88px var(--pad) 40px; }
+.reader > article, .reader > aside, .reader > .next { max-width: 760px; width: 100%; margin-left: auto; margin-right: auto; }
+
+/* the contents: far to the left, once the painting has gone */
+.rail { position: fixed; z-index: 35; left: clamp(20px, 2.4vw, 44px); top: 50%; width: 220px; transform: translate(-12px, -50%); opacity: 0; visibility: hidden; transition: opacity .6s ease, transform .6s var(--ease), visibility 0s .6s; font-size: 13px; line-height: 1.45; }
+.reading .rail:not([hidden]) { opacity: 1; visibility: visible; transform: translate(0, -50%); transition: opacity .6s ease, transform .6s var(--ease), visibility 0s; }
+.rail-pill { display: none; }
+.rail-body { position: relative; padding-left: 16px; }
+.rail-h { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin: 0 0 12px; }
+.rail ol { list-style: none; margin: 0; padding: 0; }
+.rail a { display: grid; grid-template-columns: 24px 1fr; padding: 5px 0; text-decoration: none; color: var(--faint); transition: color .3s; }
+.rail a .no { font-variant-numeric: tabular-nums; font-size: 11px; padding-top: 1px; }
+.rail a:hover { color: var(--gray); }
+.rail a.on { color: var(--fg); }
+.rail a.on .no { color: var(--accent); }
+.rail-left { margin: 14px 0 0; font-size: 11px; letter-spacing: .04em; color: var(--faint); padding-left: 24px; }
+.rail-line { position: absolute; left: 0; top: 30px; bottom: 0; width: 1px; background: var(--rule); }
+.rail-line::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: top; transform: scaleY(var(--p, 0)); }
+/* narrower screens: the contents become a small pill at the bottom left that opens upward */
+@media (max-width: 1299px) {
+  .rail { top: auto; bottom: 18px; left: 18px; width: auto; max-width: min(340px, calc(100vw - 36px)); transform: translateY(12px); }
+  .reading .rail:not([hidden]) { transform: none; }
+  .rail-pill { display: inline-flex; max-width: 100%; font: inherit; font-size: 12.5px; color: var(--fg); background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+  .rail-cur { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rail-body { position: absolute; left: 0; bottom: calc(100% + 8px); width: min(320px, calc(100vw - 36px)); padding: 16px 18px 14px 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgb(0 0 0 / .12); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .25s, transform .3s var(--ease), visibility 0s .3s; }
+  .rail.open .rail-body { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .3s var(--ease), visibility 0s; }
+  .rail-line { display: none; }
+}
+
+.prose-v2 { font-size: 17.5px; line-height: 1.75; }
+.prose-v2 p { margin: 0 0 1.15em; text-wrap: pretty; }
+.prose-v2 .prose { font-size: inherit; line-height: inherit; }
+.prose-v2 h2 { font-size: 24px; line-height: 1.25; letter-spacing: -.02em; font-weight: 500; margin: 2.4em 0 .7em; scroll-margin-top: 32px; }
+.prose-v2 h2[data-no]::before { content: attr(data-no); display: block; font-size: 11px; letter-spacing: .12em; font-weight: 400; color: var(--accent); margin-bottom: 10px; }
+.prose-v2 h3 { font-size: 18px; font-weight: 600; }
+.prose-v2 ul, .prose-v2 ol { padding-left: 1.1em; }
+.prose-v2 li { margin-bottom: .5em; }
+.prose-v2 a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.prose-v2 blockquote { border-left: 2px solid var(--accent); color: var(--gray); }
+.prose-v2 .essay-preface { font-size: 16px; line-height: 1.7; color: var(--gray); border-left: 2px solid var(--accent-soft); padding-left: 18px; }
+.prose-v2 .essay-summary { font-size: 19px; line-height: 1.6; border-left: 0; padding-left: 0; color: var(--fg); letter-spacing: -.01em; }
+.prose-v2 .essay-definitions { font-size: 16px; line-height: 1.6; list-style: none; padding: 0; border-top: 1px solid var(--rule); }
+.prose-v2 .essay-definitions li { padding: 10px 0; margin: 0; border-bottom: 1px solid var(--rule); }
+.prose-v2 .intro-note { font-size: 16.5px; border-left-color: var(--accent-soft); }
+.prose-v2 .works-cited { font-family: var(--font); }
+.prose-v2 pre, .prose-v2 code { font-size: 13.5px; }
+.reader #timestamp { font-size: 14px; margin-top: 64px; }
+
+/* the seal at the end */
+.fin { display: flex; justify-content: center; margin: 56px 0 40px; }
+.fin svg rect { fill: none; stroke: #b5432c; stroke-width: 2.4; }
+.fin svg text { font-family: var(--font); font-size: 14px; font-weight: 600; fill: #b5432c; letter-spacing: -.02em; }
+.fin svg { transform: rotate(-3deg); opacity: .88; }
+
+/* the next essay, under its own painting */
+.next { display: grid; grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 28px; margin-top: 80px; padding: 22px; border-radius: 12px; text-decoration: none; color: var(--fg); background: color-mix(in srgb, var(--tone) 22%, var(--bg)); transition: background-color .4s; }
+.next:hover { color: var(--fg); background: color-mix(in srgb, var(--tone) 14%, var(--bg)); }
+.next img { grid-row: 1 / span 3; grid-column: 1; width: 100%; height: auto; border-radius: 3px; filter: var(--img-filter); }
+.next-k { grid-column: 2; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.next-t { grid-column: 2; font-size: 21px; line-height: 1.25; letter-spacing: -.02em; font-weight: 500; margin-top: 8px; }
+.next-d { grid-column: 2; color: var(--gray); margin-top: 8px; font-size: 14.5px; }
+.next:hover .next-t { color: var(--gray); }
+@media (max-width: 560px) { .next { grid-template-columns: 1fr; } .next img { grid-row: auto; margin-bottom: 14px; } .next-k, .next-t, .next-d { grid-column: 1; } }
+
+.colophon { display: flex; justify-content: space-between; gap: 16px; max-width: 1440px; margin: 40px auto 0; padding: 22px var(--pad) 48px; border-top: 1px solid var(--rule); font-size: 13px; }
+.colophon a { color: var(--gray); text-decoration: none; }
+.colophon a:hover { color: var(--faint); }
+
+@media (max-width: 959px) {
+  .folio-text { padding-top: 104px; }
+  .prose-v2 { font-size: 17px; }
+  .prose-v2 h2 { font-size: 22px; }
+}
+
+/* ---------- quoting a passage ---------- */
+.quote-bar { position: absolute; z-index: 60; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--fg); box-shadow: 0 10px 30px rgb(0 0 0 / .2); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .2s, transform .25s var(--ease), visibility 0s .2s; }
+.quote-bar.show { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .25s var(--ease), visibility 0s; }
+.quote-bar button { font: inherit; font-size: 12.5px; color: var(--bg); background: none; border: 0; padding: 5px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.quote-bar button:hover { background: color-mix(in srgb, var(--bg) 18%, transparent); }
+::target-text { background: var(--accent-soft); color: var(--fg); }
+
+/* ---------- paper lanterns, after dark ----------
+   An unlit lantern rests at the water's edge under the painting. Touch it and
+   its candle catches; it slips onto the pond and drifts away; another appears. */
+.folio-art { position: relative; }
+.lantern-dock {
+  position: absolute; left: 50%; bottom: 58px; z-index: 5; transform: translateX(-50%);
+  display: none; flex-direction: column; align-items: center; gap: 8px;
+  appearance: none; border: 0; background: none; padding: 6px 10px; cursor: pointer; color: inherit;
+}
+.folio-art .lantern-dock { bottom: 64px; }
+.art.is-night .lantern-dock { display: flex; animation: dock-in 1.2s ease both; }
+@keyframes dock-in { from { opacity: 0; } to { opacity: 1; } }
+.dock-lantern { position: relative; width: 30px; height: 30px; animation: dock-bob 3.2s ease-in-out infinite; transition: opacity .5s, transform .6s var(--ease); }
+@keyframes dock-bob { 50% { translate: 0 2px; rotate: 2deg; } }
+.dock-label { font-size: 11.5px; letter-spacing: .02em; color: color-mix(in srgb, var(--fg) 60%, transparent); opacity: 0; transform: translateY(-3px); transition: opacity .3s, transform .4s var(--ease); white-space: nowrap; }
+.lantern-dock:hover .dock-label, .lantern-dock:focus-visible .dock-label { opacity: 1; transform: none; }
+.lantern-dock.empty .dock-lantern { opacity: 0; transform: scale(.85); transition: none; }
+.lantern-dock.empty .dock-label { opacity: 0; }
+.lantern-dock:not(.empty) .dock-lantern { transition: opacity 1.2s ease, transform 1.2s var(--ease); }
+
+/* the lantern itself: a paper box in a wooden frame, seen from above */
+.dock-lantern .box, .lantern .box {
+  position: absolute; inset: 2px; border-radius: 2px; border: 2px solid #3d2b1c;
+  background:
+    linear-gradient(90deg, transparent calc(50% - .75px), rgb(61 43 28 / .5) calc(50% - .75px), rgb(61 43 28 / .5) calc(50% + .75px), transparent calc(50% + .75px)),
+    linear-gradient(0deg, transparent calc(50% - .75px), rgb(61 43 28 / .5) calc(50% - .75px), rgb(61 43 28 / .5) calc(50% + .75px), transparent calc(50% + .75px)),
+    radial-gradient(circle at 50% 50%, #efe4cc 0%, #dccbab 70%, #c2ad88 100%);
+  box-shadow: 3px 6px 5px rgb(0 0 0 / .45);
+  transition: background .6s ease, box-shadow .6s ease;
+}
+.dock-lantern .flame, .lantern .flame { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: #ffefc0; opacity: 0; box-shadow: 0 0 6px 2px rgb(255 190 100 / .9); transition: opacity .4s; }
+.lantern-dock:hover .box, .lantern-dock:focus-visible .box { box-shadow: 0 0 10px 2px rgb(255 190 110 / .25), 3px 6px 5px rgb(0 0 0 / .45); }
+.lantern-dock.lit .flame { opacity: 1; }
+.lantern-dock.lit .box, .lantern .box {
+  background:
+    linear-gradient(90deg, transparent calc(50% - .75px), rgb(61 43 28 / .55) calc(50% - .75px), rgb(61 43 28 / .55) calc(50% + .75px), transparent calc(50% + .75px)),
+    linear-gradient(0deg, transparent calc(50% - .75px), rgb(61 43 28 / .55) calc(50% - .75px), rgb(61 43 28 / .55) calc(50% + .75px), transparent calc(50% + .75px)),
+    radial-gradient(circle at 50% 50%, #fff6d6 0%, #ffd88a 30%, #f5a145 70%, #c4682a 100%);
+  box-shadow: 0 0 calc(12px * var(--f, 1)) calc(3px * var(--f, 1)) rgb(255 170 80 / calc(.55 * var(--f, 1))), 4px 8px 6px rgb(0 0 0 / .45);
+}
+.lantern { --f: 1; }
+.surface > .lantern { will-change: transform, opacity; }
+.lantern .box { filter: brightness(calc(.85 + var(--f) * .2)); }
+.lantern .flame { opacity: calc(var(--f) * .9); }
+.lantern .glow {
+  position: absolute; left: 50%; top: 50%; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 190 105 / .42) 0%, rgb(255 160 70 / .16) 38%, transparent 70%);
+  mix-blend-mode: screen; opacity: var(--f); pointer-events: none;
+}
+.art.is-night .pond-hint { bottom: 122px; }

@@ -12,6 +12,13 @@
 //
 // With reduced motion the pond stays still; without WebGL the surface still
 // lives and the painting wobbles when touched.
+//
+// The wave simulation and the way the painting is bent follow jQuery Ripples
+// by sirxemic (MIT, https://github.com/sirxemic/jquery.ripples): the same
+// height-field update with gentle damping, run on a fixed clock over square
+// cells a few pixels wide, and a bend that comes from the surface's normal, so
+// it is bounded however steep a wave is. Without that bound the painting
+// shivers.
 (() => {
   // the drawings of pads, leaves and the dragonfly sit beside this script
   const here = (document.currentScript && document.currentScript.src) || location.href;
@@ -24,7 +31,7 @@
   const root = document.documentElement;
   const isDark = () => root.getAttribute('data-theme') === 'dark' ||
     (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
-  const weather = { bridge: 'rain', benzaiten: 'snow' }[art.dataset.art] || '';
+  let weather = { bridge: 'rain', benzaiten: 'snow' }[art.dataset.art] || '';
   const rand = (a, b) => a + Math.random() * (b - a);
   const W = () => art.clientWidth, H = () => art.clientHeight;
   const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -50,7 +57,19 @@
     const side = i % 2 ? rand(0.74, 0.9) : rand(0.08, 0.26);
     return { el, size, x: side * W(), y: rand(0.15, 0.85) * H(), vx: 0, vy: 0, r: rand(0, 360), vr: rand(-3, 3), bob: 0, phase: rand(0, 6.28), mass: 3 + size / 30 };
   });
-  const leaves = [['leaf-beech.svg', 62], ['leaf-cherry.svg', 58], ['leaf-willow.svg', 66], ['leaf-ginkgo.svg', 48]].map(([file, size]) => {
+  // the pond keeps the real season (?season=spring|summer|autumn|winter to preview another):
+  // cherry petals in spring, willow and more dragonflies in summer, every leaf in autumn,
+  // a few dry leaves and a light flurry in winter
+  const season = (new URLSearchParams(location.search).get('season')) ||
+    ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][new Date().getMonth()];
+  root.dataset.season = season;
+  const fall = {
+    spring: [['leaf-cherry.svg', 34], ['leaf-cherry.svg', 30], ['leaf-cherry.svg', 38], ['leaf-cherry.svg', 28], ['leaf-willow.svg', 60]],
+    summer: [['leaf-willow.svg', 66], ['leaf-willow.svg', 54], ['leaf-cherry.svg', 40]],
+    autumn: [['leaf-beech.svg', 62], ['leaf-cherry.svg', 58], ['leaf-willow.svg', 66], ['leaf-ginkgo.svg', 48], ['leaf-beech.svg', 50], ['leaf-ginkgo.svg', 40]],
+    winter: [['leaf-beech.svg', 56], ['leaf-ginkgo.svg', 44]],
+  }[season] || [['leaf-beech.svg', 62], ['leaf-cherry.svg', 58], ['leaf-willow.svg', 66], ['leaf-ginkgo.svg', 48]];
+  const leaves = fall.map(([file, size]) => {
     const el = make('leaf', img(file), size);
     return { el, size, x: rand(0, 1) * W(), y: rand(0, 1) * H(), vx: 0, vy: 0, r: rand(0, 360), vr: rand(-3, 3), bob: 0, phase: rand(0, 6.28), mass: 1 };
   });
@@ -63,9 +82,30 @@
   if (still) return;
 
   const current = { x: 4.5, y: 2 };  // a slow drift, pixels per second
+  // text set on the water: pads and leaves drift around it, not under it
+  const words = [...art.querySelectorAll('.folio-title, .folio-dek, .folio .meta-line, .folio-down')];
+  let isles = [], islesAt = -1e9;
+  const islands = (t) => {
+    if (t - islesAt > 800) {
+      islesAt = t;
+      const a = art.getBoundingClientRect();
+      isles = words.map((e) => { const r = e.getBoundingClientRect(); return [r.left - a.left, r.top - a.top, r.right - a.left, r.bottom - a.top]; });
+    }
+    return isles;
+  };
   const stepFloaters = (dt, t) => {
     const w = W(), h = H();
+    const isl = words.length ? islands(t) : [];
     floaters.forEach((f, i) => {
+      isl.forEach(([l, tp, rt, b]) => {
+        const m = f.size * 0.5;
+        if (f.x > l - m && f.x < rt + m && f.y > tp - m && f.y < b + m) {
+          // out the nearest side, gently
+          const dl = f.x - (l - m), dr = rt + m - f.x, du = f.y - (tp - m), dd = b + m - f.y, k = 180 * dt;
+          const mn = Math.min(dl, dr, du, dd);
+          if (mn === dr) f.vx += k; else if (mn === dl) f.vx -= k; else if (mn === dd) f.vy += k; else f.vy -= k;
+        }
+      });
       const k = 1 / f.mass;
       const wander = Math.sin(t / 3100 + i * 1.7) * 3;
       f.vx += ((current.x + wander) * k - f.vx) * 0.004;
@@ -81,7 +121,7 @@
       place(f);
     });
   };
-  const pushFloaters = (x, y, force = 1) => floaters.forEach((f) => {
+  const pushFloaters = (x, y, force = 1) => [...floaters, ...lanterns].forEach((f) => {
     const dx = f.x - x, dy = f.y - y, d = Math.hypot(dx, dy) || 1;
     const k = force * 220 / (1 + d / 70) / f.mass;
     f.vx += dx / d * k; f.vy += dy / d * k;
@@ -131,21 +171,24 @@
       }`;
     const stepFs = `#version 300 es
       precision highp float; in vec2 uv; out vec4 o;
-      uniform sampler2D tex; uniform vec2 delta;
+      uniform sampler2D tex; uniform vec2 delta; uniform float aspect;
       void main() {
         vec4 info = texture(tex, uv);
         vec2 dx = vec2(delta.x, 0.0), dy = vec2(0.0, delta.y);
         float avg = (texture(tex, uv - dx).r + texture(tex, uv + dx).r + texture(tex, uv - dy).r + texture(tex, uv + dy).r) * 0.25;
         info.g += (avg - info.r) * 2.0;
-        info.g *= 0.992;
+        info.g *= 0.9975;   // run at 120 Hz: the same fade per second as 0.995 at 60
         info.r += info.g;
-        info.r *= 0.999;
+        // open water: waves fade into the edges instead of bouncing back
+        float edge = min(min(uv.x, 1.0 - uv.x) * aspect, min(uv.y, 1.0 - uv.y));
+        float damp = mix(0.86, 1.0, smoothstep(0.0, 0.07, edge));
+        info.g *= damp; info.r *= damp;
         o = info;
       }`;
     const drawFs = `#version 300 es
       precision highp float; in vec2 uv; out vec4 o;
       uniform sampler2D water; uniform sampler2D img; uniform vec4 rect; uniform vec2 delta;
-      uniform float bright; uniform float hasImg; uniform float aspect; uniform float time; uniform float night;
+      uniform float bright; uniform float hasImg; uniform vec3 wall; uniform float perturb; uniform float aspect; uniform float time; uniform float night;
       uniform vec4 fish[${KOI}];     // x, y, heading, size
 
       // a koi's shadow on the bottom, in its own coordinates: x runs from the head (+1) to the tail (-1.4)
@@ -175,23 +218,28 @@
         return pow(1.0 - abs(v), 7.0);
       }
       void main() {
-        float h = texture(water, uv).r;
-        float hx = texture(water, uv + vec2(delta.x, 0.0)).r - h;
-        float hy = texture(water, uv + vec2(0.0, delta.y)).r - h;
-        vec2 slope = vec2(hx, hy);
-        vec2 ruv = uv - slope * 1.6;
-        float spec = pow(max(0.0, dot(normalize(vec3(slope * 48.0, 1.0)), normalize(vec3(-0.6, 1.0, 0.35)))), 5.0);
+        // the surface normal from central differences; its tilt (at most 1) bends the view
+        float hx = (texture(water, uv + vec2(delta.x, 0.0)).r - texture(water, uv - vec2(delta.x, 0.0)).r) * 0.5;
+        float hy = (texture(water, uv + vec2(0.0, delta.y)).r - texture(water, uv - vec2(0.0, delta.y)).r) * 0.5;
+        vec2 tilt = vec2(hx, hy) / sqrt(hx * hx + hy * hy + delta.y * delta.y);
+        vec2 ruv = uv + tilt * perturb * vec2(1.0 / aspect, 1.0);
+        float spec = pow(max(0.0, dot(tilt, normalize(vec2(-0.6, 1.0)))), 4.0) * 0.45;
         float cl = caustic(ruv, time * 0.6) * 0.65 + caustic(ruv * 1.37 + 3.1, time * 0.75) * 0.35;
         float shadow = 0.0;
         for (int i = 0; i < ${KOI}; i++) shadow = max(shadow, koi(ruv + vec2(0.006, -0.010), fish[i], float(i) * 2.1));
         shadow *= 0.34;
 
         vec2 iuv = (ruv - rect.xy) / rect.zw;
-        bool inside = hasImg > 0.5 && uv.x >= rect.x && uv.x <= rect.x + rect.z && uv.y >= rect.y && uv.y <= rect.y + rect.w;
-        if (inside) {
-          vec3 c = texture(img, clamp(iuv, 0.0, 1.0)).rgb * bright;
+        bool over = hasImg > 0.5 && uv.x >= rect.x && uv.x <= rect.x + rect.z && uv.y >= rect.y && uv.y <= rect.y + rect.w;
+        bool seen = hasImg > 0.5 && iuv.x >= 0.0 && iuv.x <= 1.0 && iuv.y >= 0.0 && iuv.y <= 1.0;
+        if (over && !seen) {
+          // the ray bends off the painting: the wall shows through, not a smear of its edge
+          float light = spec * 0.6 + cl * mix(0.045, 0.02, night) * (1.0 - shadow * 2.0);
+          o = vec4(wall * (1.0 - shadow * 0.55) + vec3(light), 1.0);
+        } else if (seen) {
+          vec3 c = texture(img, iuv).rgb * bright;
           c *= 1.0 + cl * mix(0.07, 0.035, night) * (1.0 - shadow * 2.0);
-          c *= 1.0 - clamp(length(slope) * 12.0, 0.0, 0.22);
+          c *= 1.0 - length(tilt) * 0.12;
           c *= 1.0 - shadow;
           o = vec4(c + vec3(spec * 0.6), 1.0);
         } else {
@@ -240,7 +288,9 @@
       return { t, f };
     };
     const grid = () => {
-      SW = 200; SH = Math.max(80, Math.round(200 * art.clientHeight / Math.max(1, art.clientWidth)));
+      const cell = 4;
+      SW = Math.max(64, Math.min(420, Math.round(art.clientWidth / cell)));
+      SH = Math.max(64, Math.min(420, Math.round(art.clientHeight / cell)));
       A = target(); B = target();
     };
     grid();
@@ -290,7 +340,8 @@
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
     const swap = () => { const t = A; A = B; B = t; };
-    const drop = (ux, uy, strength, radius) => {
+    const drop = (ux, uy, strength, radiusPx) => {
+      const h = Math.max(1, art.clientHeight), radius = Math.max(radiusPx, 3 * h / SH) / h;
       pass(P.drop, B, (u) => {
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.t);
         gl.uniform1i(u.tex, 0);
@@ -301,12 +352,28 @@
       });
       swap();
     };
+    // the wall's colour, for where the water bends light off the painting
+    let wallRGB = [0.9, 0.9, 0.9], wallAt = -1e9;
+    const wallColor = (t) => {
+      if (t - wallAt < 500) return wallRGB;
+      wallAt = t;
+      const c = getComputedStyle(art).backgroundColor;
+      const n = (c.match(/[\d.]+/g) || []).map(Number);
+      if (c.startsWith('color(') && n.length >= 3) wallRGB = n.slice(0, 3);
+      else if (n.length >= 3) wallRGB = n.slice(0, 3).map((v) => v / 255);
+      return wallRGB;
+    };
     const fishData = new Float32Array(KOI * 4);
+    let acc = 0, lastStep = -1;
     const step = (koi, t) => {
-      for (let i = 0; i < 2; i++) {
+      // a fixed clock, 120 updates a second: ripples travel twice as fast as at 60
+      acc += lastStep < 0 ? 1 / 120 : Math.min(0.1, (t - lastStep) / 1000);
+      lastStep = t;
+      for (let i = 0; i < 6 && acc >= 1 / 120; i++, acc -= 1 / 120) {
         pass(P.step, B, (u) => {
           gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.t);
           gl.uniform1i(u.tex, 0); gl.uniform2f(u.delta, 1 / SW, 1 / SH);
+          gl.uniform1f(u.aspect, art.clientWidth / Math.max(1, art.clientHeight));
         });
         swap();
       }
@@ -322,6 +389,8 @@
         gl.uniform4f(u.rect, rx, ry, rw, rh);
         gl.uniform2f(u.delta, 1 / SW, 1 / SH);
         gl.uniform1f(u.bright, isDark() ? 0.88 : 1.0);
+        gl.uniform3fv(u.wall, wallColor(t));
+        gl.uniform1f(u.perturb, 0.016);
         gl.uniform1f(u.night, isDark() ? 1 : 0);
         gl.uniform1f(u.hasImg, hasImg && rw > 0 ? 1 : 0);
         gl.uniform1f(u.aspect, art.clientWidth / Math.max(1, art.clientHeight));
@@ -359,16 +428,12 @@
       f.a = wrapAngle(f.a + steer * dt);
       f.x = Math.min(0.98, Math.max(0.02, f.x + Math.cos(f.a) * f.speed * dt / aspect));
       f.y = Math.min(0.98, Math.max(0.02, f.y + Math.sin(f.a) * f.speed * dt));
-      if (t - f.wake > 340) {
-        f.wake = t;
-        water.drop(f.x + Math.cos(f.a) * f.size * 0.8 / aspect, f.y + Math.sin(f.a) * f.size * 0.8, 0.009, 0.018);
-      }
     });
   };
 
   /* ---------------- a dragonfly, now and then ---------------- */
   const fly = make('dragonfly', `<img class="w" src="${asset('dragonfly-wings.svg')}" alt="" draggable="false"><img src="${asset('dragonfly-body.svg')}" alt="" draggable="false">`, 76);
-  const df = { state: 'away', next: performance.now() + rand(7000, 12000), x: -60, y: -60, h: 0, tx: 0, ty: 0, until: 0, plan: [], pad: null, stop: '', dipped: false, t0: 0 };
+  const df = { state: 'away', next: performance.now() + (season === 'summer' ? rand(3000, 6000) : rand(7000, 12000)), x: -60, y: -60, h: 0, tx: 0, ty: 0, until: 0, plan: [], pad: null, stop: '', dipped: false, t0: 0 };
   const placeFly = () => { fly.style.transform = `translate(${(df.x - 38).toFixed(1)}px, ${(df.y - 38).toFixed(1)}px) rotate(${df.h.toFixed(3)}rad)`; };
   const offEdge = () => {
     const w = W(), h = H(), side = Math.floor(rand(0, 4));
@@ -399,7 +464,7 @@
       const v = Math.min(df.state === 'leaving' ? 420 : 300, d * 2.6 + 30);
       df.x += Math.cos(df.h) * v * dt; df.y += Math.sin(df.h) * v * dt;
       if (df.state === 'leaving' && (df.x < -60 || df.y < -60 || df.x > W() + 60 || df.y > H() + 60)) {
-        df.state = 'away'; df.next = t + rand(22000, 40000); fly.classList.remove('here');
+        df.state = 'away'; df.next = t + (season === 'summer' ? rand(9000, 18000) : rand(22000, 40000)); fly.classList.remove('here');
       } else if (df.state === 'flying' && d < 6) {
         if (df.stop === 'pad') { df.state = 'resting'; df.until = t + rand(3500, 6500); fly.classList.add('landed'); }
         else { df.state = 'hovering'; df.until = t + rand(1500, 2600); df.t0 = t; }
@@ -410,7 +475,7 @@
         // it touches the water with the tip of its tail
         df.dipped = true;
         const tipX = df.x - Math.cos(df.h) * 30, tipY = df.y - Math.sin(df.h) * 30;
-        water && water.drop(tipX / W(), 1 - tipY / H(), 0.16, 0.012);
+        water && water.drop(tipX / W(), 1 - tipY / H(), 0.007, 12);
         pushFloaters(tipX, tipY, 0.15);
       }
       if (t > df.until) nextStop();
@@ -493,7 +558,9 @@
 
   /* ---------------- weather from the painting ---------------- */
   let nextDrop = 0;
-  const flakes = weather === 'snow' ? Array.from({ length: 16 }, () => ({ el: make('flake', ''), born: -1e9, life: 1, x: 0, y: 0, drift: 0 })) : [];
+  const flakes = Array.from({ length: 16 }, () => ({ el: make('flake', ''), born: -1e9, life: 1, x: 0, y: 0, drift: 0 }));
+  const flakeCount = () => weather === 'snow' ? 16 : (!weather && season === 'winter' ? 5 : 0);
+  document.addEventListener('pond-weather', (e) => { weather = e.detail || ''; });
   const stepWeather = (dt, t) => {
     if (weather === 'rain' && water) {
       // a passing shower: heavier, then lighter
@@ -501,13 +568,15 @@
       if (nextDrop < t - 200) nextDrop = t - 200;
       while (t > nextDrop) {
         nextDrop += 1000 / rate * rand(0.4, 1.6);
-        water.drop(rand(0, 1), rand(0, 1), rand(0.022, 0.05), rand(0.005, 0.008));
+        water.drop(rand(0, 1), rand(0, 1), rand(0.0018, 0.0035), rand(12, 16));
       }
     }
-    flakes.forEach((f) => {
+    const nFlakes = flakeCount();
+    flakes.forEach((f, i) => {
+      if (i >= nFlakes) { if (f.el.style.opacity !== '0') f.el.style.opacity = '0'; f.born = -1e9; return; }
       const age = (t - f.born) / f.life;
       if (age >= 1) {
-        if (f.born > 0 && water) water.drop(f.x / W(), 1 - f.y / H(), 0.035, 0.008);
+        if (f.born > 0 && water) water.drop(f.x / W(), 1 - f.y / H(), 0.0016, 12);
         f.born = t + rand(0, 2500); f.life = rand(2600, 5200);
         f.x = rand(0, 1) * W(); f.y = rand(0, 1) * H(); f.drift = rand(-8, 8);
         f.el.style.width = f.el.style.height = `${rand(3, 6).toFixed(1)}px`;
@@ -522,6 +591,65 @@
     });
   };
 
+  /* ---------------- paper lanterns, after dark ----------------
+     At night a small button under the painting sets a paper lantern afloat
+     (as at tōrō nagashi): it enters from the near edge, drifts slowly across
+     with the current, and its light flickers on the water and the painting.
+     Stones push lanterns as they push the pads. With the lights on they fade. */
+  const lanterns = [];
+  // an unlit lantern waits at the water's edge; touching it lights it and lets it go
+  const dockHost = art.querySelector('.folio-art') || art;
+  const dock = document.createElement('button');
+  dock.type = 'button';
+  dock.className = 'lantern-dock';
+  dock.setAttribute('aria-label', 'Set a paper lantern afloat');
+  dock.innerHTML = '<span class="dock-lantern" aria-hidden="true"><span class="box"></span><span class="flame"></span></span><span class="dock-label" aria-hidden="true">Set a lantern afloat</span>';
+  dockHost.appendChild(dock);
+  let docking = false;
+  const floatLantern = () => {
+    if (!isDark() || docking) return;
+    docking = true;
+    dock.classList.add('lit');
+    // the candle catches, then the lantern slips onto the water from where it sat
+    setTimeout(() => {
+      const a = art.getBoundingClientRect(), d = dock.querySelector('.dock-lantern').getBoundingClientRect();
+      if (lanterns.length >= 8) lanterns[0].fading = true;
+      const el = make('lantern', '<span class="glow"></span><span class="box"></span><span class="flame"></span>', 34);
+      const l = { el, size: 34, x: d.left + d.width / 2 - a.left, y: d.top + d.height / 2 - a.top, vx: rand(-6, 6), vy: -rand(26, 32), r: 0, vr: rand(-4, 4),
+        bob: 1, phase: rand(0, 6.28), mass: 2.2, f: 1, fp: rand(0, 100), born: performance.now(), fading: false, gone: 0 };
+      lanterns.push(l);
+      water && water.drop(l.x / W(), 1 - l.y / H(), 0.02, 18);
+      dock.classList.remove('lit'); dock.classList.add('empty');
+      start();
+      setTimeout(() => { dock.classList.remove('empty'); docking = false; }, 2600);
+    }, 650);
+  };
+  dock.addEventListener('click', floatLantern);
+  const stepLanterns = (dt, t) => {
+    const dark = isDark();
+    art.classList.toggle('is-night', dark);
+    const w = W(), h = H();
+    for (let i = lanterns.length - 1; i >= 0; i--) {
+      const l = lanterns[i];
+      if (!dark || t - l.born > 150000 || l.y < -60) l.fading = true;
+      l.gone = l.fading ? Math.min(1, l.gone + dt / 2.5) : 0;
+      if (l.gone >= 1) { l.el.remove(); lanterns.splice(i, 1); continue; }
+      // the current, and a slow wish to drift away from the near edge
+      l.vx += ((current.x * 0.25 + Math.sin(t / 5200 + l.fp) * 3) - l.vx) * 0.006;
+      l.vy += ((-16 + Math.cos(t / 4300 + l.fp) * 3) - l.vy) * 0.006;
+      if (l.x < 30) l.vx += 6 * dt; if (l.x > w - 30) l.vx -= 6 * dt;
+      // away from the bank, a little faster at first
+      l.x += l.vx * dt; l.y += l.vy * dt;
+      l.vr += ((Math.sin(t / 3800 + l.fp) * 3) - l.vr) * 0.01; l.r += l.vr * dt;
+      l.bob *= 0.985; l.phase += dt * (1.3 + l.bob * 6);
+      // a candle's flicker: slow wander plus a little quick noise
+      l.f = 0.82 + 0.1 * Math.sin(t / 430 + l.fp) + 0.05 * Math.sin(t / 97 + l.fp * 3) + 0.03 * Math.random();
+      l.el.style.opacity = (1 - l.gone).toFixed(3);
+      l.el.style.setProperty('--f', l.f.toFixed(3));
+      place(l);
+    }
+  };
+
   /* ---------------- the loop: runs while the pond is on screen ---------------- */
   let visible = true, raf = 0, last = performance.now();
   const away = () => root.classList.contains('pond-away');
@@ -531,6 +659,7 @@
     stepFloaters(dt, t);
     if (trip) stepTrip(dt, t); else stepFly(dt, t);
     stepFireflies(dt, t);
+    stepLanterns(dt, t);
     stepWeather(dt, t);
     if (water) { stepKoi(dt, t); water.step(koi, t); }
     wobbleAt(t);
@@ -564,7 +693,7 @@
     startle(x, y);
     if (water) {
       water.loadImage();
-      water.drop(x / r.width, 1 - y / r.height, 0.55, 0.035);
+      water.drop(x / r.width, 1 - y / r.height, 0.05, 24);
       if (water.isTainted()) wobbleT0 = t;
     } else {
       wobbleT0 = t;

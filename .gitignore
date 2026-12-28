@@ -54,3 +54,13 @@ new_context/
 # Local-only material; site/ is the public boundary.
 context/
 .venv/
+
+# Beyond Checkpoints / RMP article: local only until it is published
+site/between-checkpoints/
+site/rmp/
+scripts/bc_fallbacks/
+scripts/build_beyond_checkpoints.py
+scripts/fallback_beyond_checkpoints.py
+scripts/snapshot_beyond_checkpoints.py
+scripts/rmp_data.py
+tests/test_beyond_checkpoints.py
