@@ -5,3 +5,13 @@
 !README.md
 !site/
 !site/**
+# local-only review material never enters an image
+site/rmp
+site/between-checkpoints/approved
+site/between-checkpoints/candidate
+site/between-checkpoints/edition
+site/between-checkpoints/expanded
+site/between-checkpoints/local-review
+site/between-checkpoints/optimizer-steps
+site/between-checkpoints/review
+site/between-checkpoints/beyond-1224

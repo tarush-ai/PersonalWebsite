@@ -1,0 +1,329 @@
+{
+ "built": "2026-12-30T08:08:25Z",
+ "publication": "approved by Tarush Gupta for the public edition, 2026-12-30",
+ "rule": "every file in data/ is listed with its digest and origin",
+ "files": [
+  {
+   "file": "data/agreement.json",
+   "sha256": "03e9dc9795604a6564c9508c321896c87ca1ffd85ada3657ac3b193e3a804012",
+   "bytes": 3636,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "agreement",
+   "catalog_sha256": "03e9dc9795604a6564c9508c321896c87ca1ffd85ada3657ac3b193e3a804012"
+  },
+  {
+   "file": "data/alternative-paths.json",
+   "sha256": "5a50592986022d1890ce5a970c4627dca305e5ae68ac7e73b44386da9363b0cf",
+   "bytes": 585,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "alternative-paths",
+   "catalog_sha256": "5a50592986022d1890ce5a970c4627dca305e5ae68ac7e73b44386da9363b0cf"
+  },
+  {
+   "file": "data/attention-parity.json",
+   "sha256": "0b6ffb535f8916499c5a152e2951738801a76539d0fc85a4688b2484b34c4db2",
+   "bytes": 210,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "attention-parity",
+   "catalog_sha256": "0b6ffb535f8916499c5a152e2951738801a76539d0fc85a4688b2484b34c4db2"
+  },
+  {
+   "file": "data/b14u639-panel.bin",
+   "sha256": "7706c08c53734729b1ec5fcc32680ad92bf455dd0a9b4201980e68d20538d6cd",
+   "bytes": 20160,
+   "source": "github.com/tarush-ai/between-checkpoints data/b14u639.f32 at 84a515c5e21a814f017d2db438275b0a6a229ac1",
+   "checked": "length 20,160 and SHA-256 at build"
+  },
+  {
+   "file": "data/b14u639.json",
+   "sha256": "328d17c5c1cfd76039e31e7362e5afb715cfca98bb8a338134ab407cdbda8eaf",
+   "bytes": 1251,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "b14u639",
+   "catalog_sha256": "328d17c5c1cfd76039e31e7362e5afb715cfca98bb8a338134ab407cdbda8eaf"
+  },
+  {
+   "file": "data/b15u1367.json",
+   "sha256": "9eeb6942a2c300357edc62d318bb8ee53d0ee8d357628042c17fa51793ce2ad5",
+   "bytes": 787,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "b15u1367",
+   "catalog_sha256": "9eeb6942a2c300357edc62d318bb8ee53d0ee8d357628042c17fa51793ce2ad5"
+  },
+  {
+   "file": "data/b7u439.json",
+   "sha256": "b81e661e53ab5dc2bf4425409f5a2154e5ced35fe35a981eeaa75c5c37e7bc14",
+   "bytes": 13988,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "b7u439",
+   "catalog_sha256": "b81e661e53ab5dc2bf4425409f5a2154e5ced35fe35a981eeaa75c5c37e7bc14"
+  },
+  {
+   "file": "data/bc.sqlite",
+   "sha256": "0688908e422bee285fa6150f62962c5d9244d857a156138837af3cd8e1727432",
+   "bytes": 4431872,
+   "source": "browser database assembled from the catalogued display series (db.py)"
+  },
+  {
+   "file": "data/block-census.json",
+   "sha256": "26ae173ed8f8378c80e56c43f30e0fa54408a1e0284dde9a5ca2073104ca7f4e",
+   "bytes": 18172,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "block-census",
+   "catalog_sha256": "26ae173ed8f8378c80e56c43f30e0fa54408a1e0284dde9a5ca2073104ca7f4e"
+  },
+  {
+   "file": "data/block-episodes.json",
+   "sha256": "e06837a0ce2e63083f40dab6ba697ac6c2f744edcb3bb53e8a1fd2db07173845",
+   "bytes": 4938,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "block-episodes",
+   "catalog_sha256": "e06837a0ce2e63083f40dab6ba697ac6c2f744edcb3bb53e8a1fd2db07173845"
+  },
+  {
+   "file": "data/cadence.json",
+   "sha256": "1257a7341c767d61b3d153545c561af51c86b2b8f1f1c88023dff92fe68cd5eb",
+   "bytes": 989,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "cadence",
+   "catalog_sha256": "1257a7341c767d61b3d153545c561af51c86b2b8f1f1c88023dff92fe68cd5eb"
+  },
+  {
+   "file": "data/catalog.json",
+   "sha256": "7d04524711a4c6b99da304da02c39070d2efa244c7168ae76f2a3920469702f1",
+   "bytes": 8428,
+   "source": "display catalog for the series above"
+  },
+  {
+   "file": "data/compression.json",
+   "sha256": "7935f19d0603e4f3cd9a90b66a84dbeeeb0ee164ea51044bdde653952eaa2c35",
+   "bytes": 429,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "compression",
+   "catalog_sha256": "7935f19d0603e4f3cd9a90b66a84dbeeeb0ee164ea51044bdde653952eaa2c35"
+  },
+  {
+   "file": "data/copy-support.json",
+   "sha256": "cca1f5092ff30c0b671dd534025852e8cd8b901df31386d36af132885009056d",
+   "bytes": 441,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "copy-support",
+   "catalog_sha256": "cca1f5092ff30c0b671dd534025852e8cd8b901df31386d36af132885009056d"
+  },
+  {
+   "file": "data/copy-visits.json",
+   "sha256": "0342ae51ea0960fa6de0a8f9b83683fac1f06c79af6f335997461141c13dbe81",
+   "bytes": 3326,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "copy-visits",
+   "catalog_sha256": "0342ae51ea0960fa6de0a8f9b83683fac1f06c79af6f335997461141c13dbe81"
+  },
+  {
+   "file": "data/credit.json",
+   "sha256": "3f994d29d057cbd432154ee47324896fdd63753afa3ea4a4f7b7ebd3004d468d",
+   "bytes": 312,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "credit",
+   "catalog_sha256": "3f994d29d057cbd432154ee47324896fdd63753afa3ea4a4f7b7ebd3004d468d"
+  },
+  {
+   "file": "data/double-reversals.json",
+   "sha256": "99f7548fe12fd74f79fbdb0cbc6b90c10601b96013dc5236a759e4b69373a642",
+   "bytes": 14183,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "double-reversals",
+   "catalog_sha256": "99f7548fe12fd74f79fbdb0cbc6b90c10601b96013dc5236a759e4b69373a642"
+  },
+  {
+   "file": "data/episode-recovery.json",
+   "sha256": "6d65502cbf0cff824f1092aa42b91cb57272e5324b48bbad521ff805f0d8614d",
+   "bytes": 467,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "episode-recovery",
+   "catalog_sha256": "6d65502cbf0cff824f1092aa42b91cb57272e5324b48bbad521ff805f0d8614d"
+  },
+  {
+   "file": "data/findings.json",
+   "sha256": "2dd8f180c2c2ddc8572b034908a737e219927672fa8c00fcc1f6eb5a282422aa",
+   "bytes": 28105,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "findings",
+   "catalog_sha256": "2dd8f180c2c2ddc8572b034908a737e219927672fa8c00fcc1f6eb5a282422aa"
+  },
+  {
+   "file": "data/gradient-geometry.json",
+   "sha256": "4d3a1abb01da04d4bf1f0c6392b83d4edc4be1de818ff1670e721de9d8ebab23",
+   "bytes": 325,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "gradient-geometry",
+   "catalog_sha256": "4d3a1abb01da04d4bf1f0c6392b83d4edc4be1de818ff1670e721de9d8ebab23"
+  },
+  {
+   "file": "data/heatmap.json",
+   "sha256": "e2d0146a617fce3494b25482b23a5ec5261ec3266d71aa4513ec014059ec463a",
+   "bytes": 1610,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "heatmap",
+   "catalog_sha256": "e2d0146a617fce3494b25482b23a5ec5261ec3266d71aa4513ec014059ec463a"
+  },
+  {
+   "file": "data/learning-rate.json",
+   "sha256": "00d42caa04ff66cd0705b57bd918a6e35b8c682b85c3287b2fc7ac4ab9d1fd85",
+   "bytes": 625827,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "learning-rate",
+   "catalog_sha256": "00d42caa04ff66cd0705b57bd918a6e35b8c682b85c3287b2fc7ac4ab9d1fd85"
+  },
+  {
+   "file": "data/lexical.json",
+   "sha256": "9851981ada747bef0fc9046133c7c290bdf5ce75596d0bc72cecbb91ccba812b",
+   "bytes": 20235,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "lexical",
+   "catalog_sha256": "9851981ada747bef0fc9046133c7c290bdf5ce75596d0bc72cecbb91ccba812b"
+  },
+  {
+   "file": "data/margin-credit.json",
+   "sha256": "6bf750b75766661df6d1bd41916f66cc261be9eb7d43158f9550462d29287f4e",
+   "bytes": 885,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "margin-credit",
+   "catalog_sha256": "6bf750b75766661df6d1bd41916f66cc261be9eb7d43158f9550462d29287f4e"
+  },
+  {
+   "file": "data/matched-training.json",
+   "sha256": "9608dd1f399dd49a27ad6186194be4c51e4c667b2399f0e3af93338664fde3f9",
+   "bytes": 696,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "matched-training",
+   "catalog_sha256": "9608dd1f399dd49a27ad6186194be4c51e4c667b2399f0e3af93338664fde3f9"
+  },
+  {
+   "file": "data/model-choice.json",
+   "sha256": "91192488d30cb172704beff0b8d85841e00c3a32680189a83476721ea27be2ba",
+   "bytes": 7151,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "model-choice",
+   "catalog_sha256": "91192488d30cb172704beff0b8d85841e00c3a32680189a83476721ea27be2ba"
+  },
+  {
+   "file": "data/neuron-cards.json",
+   "sha256": "ae1ec69c02457261048ad11a52e5d1e6987b0ece7f82e922aa166b023555d39e",
+   "bytes": 2671,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "neuron-cards",
+   "catalog_sha256": "ae1ec69c02457261048ad11a52e5d1e6987b0ece7f82e922aa166b023555d39e"
+  },
+  {
+   "file": "data/observer-service.json",
+   "sha256": "8ec35eee85557863c1f4fb085ce3c4d24b247f2a2fcbc1d4b1455eed8a5c4b7b",
+   "bytes": 1354,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "observer-service",
+   "catalog_sha256": "8ec35eee85557863c1f4fb085ce3c4d24b247f2a2fcbc1d4b1455eed8a5c4b7b"
+  },
+  {
+   "file": "data/opener.json",
+   "sha256": "4a00ed6ece5b9e38b657cfcd5542065d676b472bd35341e7848a6acacbbd1b6f",
+   "bytes": 450220,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "opener",
+   "catalog_sha256": "4a00ed6ece5b9e38b657cfcd5542065d676b472bd35341e7848a6acacbbd1b6f"
+  },
+  {
+   "file": "data/phenomena.json",
+   "sha256": "05bbdd0ff4b9d405391ff5973e7dcad7b6f41ec0298e1f9cc98372f3a57c8f95",
+   "bytes": 39175,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "phenomena",
+   "catalog_sha256": "05bbdd0ff4b9d405391ff5973e7dcad7b6f41ec0298e1f9cc98372f3a57c8f95"
+  },
+  {
+   "file": "data/same-site.json",
+   "sha256": "5878f2245978ffdeeadf41ddb145c7383936e1371035004efb3e068a8302f31c",
+   "bytes": 450,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "same-site",
+   "catalog_sha256": "5878f2245978ffdeeadf41ddb145c7383936e1371035004efb3e068a8302f31c"
+  },
+  {
+   "file": "data/sampling.json",
+   "sha256": "be026045487d5ca051b51e1820d198305857a77c354027043fe006395a7314da",
+   "bytes": 369,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "sampling",
+   "catalog_sha256": "be026045487d5ca051b51e1820d198305857a77c354027043fe006395a7314da"
+  },
+  {
+   "file": "data/selection.json",
+   "sha256": "d0315013dad92239707522d7daeadb71b9f4b24c4e07ef8f48ce72e95db29ae9",
+   "bytes": 817,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "selection",
+   "catalog_sha256": "d0315013dad92239707522d7daeadb71b9f4b24c4e07ef8f48ce72e95db29ae9"
+  },
+  {
+   "file": "data/site-29.json",
+   "sha256": "a597f166f43eab469d59d5b5d5994bb601d29067765db7dd2b6cce43f85394d3",
+   "bytes": 2290,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "site-29",
+   "catalog_sha256": "a597f166f43eab469d59d5b5d5994bb601d29067765db7dd2b6cce43f85394d3"
+  },
+  {
+   "file": "data/sites.json",
+   "sha256": "cc8b930d407cac1d60310b8fa389197932e8dd6bee6c9abebe6df6ec661e99d1",
+   "bytes": 11879,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "sites",
+   "catalog_sha256": "cc8b930d407cac1d60310b8fa389197932e8dd6bee6c9abebe6df6ec661e99d1"
+  },
+  {
+   "file": "data/writer-anchors.json",
+   "sha256": "575cdbe1c882e0eaf160567bdf2a51e05ab9caeeb61651daf2c6243a72202f55",
+   "bytes": 1376,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "writer-anchors",
+   "catalog_sha256": "575cdbe1c882e0eaf160567bdf2a51e05ab9caeeb61651daf2c6243a72202f55"
+  },
+  {
+   "file": "data/rows/B14U639.bin",
+   "sha256": "9bcef943afe31784fada434e069ad3aa596ec19d409f3434bb67eaf3cce5f7a9",
+   "bytes": 116212,
+   "source": "display atlas row for B14U639 (29,053 FP32 states), read through the review adapter from the local atlas service"
+  },
+  {
+   "file": "data/channels/270.json",
+   "sha256": "a61c1992fca010ba605202123f42e166afcd07624b643429914c5736924317ab",
+   "bytes": 510898,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "coord270",
+   "catalog_sha256": "a61c1992fca010ba605202123f42e166afcd07624b643429914c5736924317ab"
+  },
+  {
+   "file": "data/channels/315.json",
+   "sha256": "12391e4dd73573088900f2f4106037e79033ecdc0c3bfa05189395598985af52",
+   "bytes": 512696,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "coord315",
+   "catalog_sha256": "12391e4dd73573088900f2f4106037e79033ecdc0c3bfa05189395598985af52"
+  },
+  {
+   "file": "data/channels/343.json",
+   "sha256": "ef3bca5d9cf6a4e1d96a766739d50f8597e3986ba30db5ce619e0f2c7c0ac8ad",
+   "bytes": 507337,
+   "source": "Between Checkpoints display catalog (catalog.json), staged from the research handoff exports",
+   "catalog_id": "coord343",
+   "catalog_sha256": "ef3bca5d9cf6a4e1d96a766739d50f8597e3986ba30db5ce619e0f2c7c0ac8ad"
+  },
+  {
+   "file": "data/channels",
+   "directory": true
+  },
+  {
+   "file": "data/rows",
+   "directory": true
+  }
+ ],
+ "discrepancies": []
+}
