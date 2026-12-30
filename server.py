@@ -198,10 +198,13 @@ def visitor_counter():
 # ---------------------------------------------------------------------------
 ROOT = Path(__file__).resolve().parent / 'site'
 PUBLIC_DIRS = ('assets/', 'papers/')
-PROJECT_DIRS = {'fittingcorpus'}
+PROJECT_DIRS = {'fittingcorpus', 'between-checkpoints'}
 PROJECT_EXTENSIONS = {'.html', '.css', '.js', '.json', '.png', '.jpg', '.jpeg',
                       '.webp', '.gif', '.svg', '.ico', '.pdf', '.woff', '.woff2',
-                      '.ttf', '.mp4', '.webm', '.txt', '.bib'}
+                      '.ttf', '.mp4', '.webm', '.txt', '.bib', '.bin', '.gz',
+                      '.sqlite', '.wasm'}
+# Research projects also answer at /research/<project>/ (same folder, same guards).
+RESEARCH_ALIASES = {'fittingcorpus', 'between-checkpoints'}
 
 # Old single-page-app routes, kept so existing links still land somewhere.
 LEGACY_REDIRECTS = {
@@ -240,9 +243,10 @@ def serve_index():
 
 @app.route('/<path:path>')
 def serve_static(path):
-    # Both URL roots serve the same untouched paper folder and relative assets.
-    if path == 'research/fittingcorpus' or path.startswith('research/fittingcorpus/'):
-        path = path.removeprefix('research/')
+    # Both URL roots serve the same untouched project folder and relative assets.
+    head, _, tail = path.partition('/')
+    if head == 'research' and tail.split('/', 1)[0] in RESEARCH_ALIASES:
+        path = tail
     folder, _, rest = path.partition('/')
     if folder in PROJECT_DIRS:
         project_root = ROOT / folder
@@ -259,6 +263,10 @@ def serve_static(path):
         if Path(rest).suffix.lower() not in PROJECT_EXTENSIONS or any(
                 part.startswith('.') for part in Path(rest).parts):
             return send_from_directory(ROOT, '404.html'), 404
+        if rest.endswith(('.bin', '.gz', '.sqlite')):
+            return send_from_directory(project_root, rest, mimetype='application/octet-stream')
+        if rest.endswith('.wasm'):
+            return send_from_directory(project_root, rest, mimetype='application/wasm')
         return send_from_directory(project_root, rest)
 
     # The paper's /research/ alias reaches the shared assets with relative ../ paths.

@@ -55,8 +55,12 @@ new_context/
 context/
 .venv/
 
-# Beyond Checkpoints / RMP article: local only until it is published
-site/between-checkpoints/
+# Between Checkpoints: only the published edition is tracked; review editions stay local
+site/between-checkpoints/*
+!site/between-checkpoints/index.html
+!site/between-checkpoints/static/
+!site/between-checkpoints/data/
+# RMP article: local only
 site/rmp/
 scripts/bc_fallbacks/
 scripts/build_beyond_checkpoints.py
